@@ -3103,6 +3103,7 @@ button {
     --bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
     --under-hud: calc(var(--top) + var(--hud-h) + 8px);
     --over-bar: calc(var(--bottom) + var(--bar-h) + 8px);
+    --under-nav: calc(var(--under-hud) + 46px);
   }
 
   .panel {
@@ -3319,8 +3320,8 @@ button {
 
   .prefs {
     display: none;
-    left: 58px;
-    top: calc(var(--under-hud) + 100px);
+    left: 8px;
+    top: var(--under-nav);
     bottom: auto;
     flex-direction: row;
     z-index: 4;
@@ -3356,8 +3357,8 @@ button {
   }
 
   .toasts {
-    top: var(--under-hud);
-    left: 58px;
+    top: var(--under-nav);
+    left: 8px;
     right: 8px;
     transform: none;
     z-index: 6;
@@ -3371,8 +3372,8 @@ button {
   }
 
   .coach {
-    top: var(--under-hud);
-    left: 58px;
+    top: var(--under-nav);
+    left: 8px;
     right: 8px;
     bottom: auto;
     width: auto;
@@ -3380,9 +3381,9 @@ button {
   }
 
   .transit-legend {
-    left: 58px;
+    left: 8px;
     right: 8px;
-    top: var(--under-hud);
+    top: var(--under-nav);
     bottom: auto;
     width: auto;
   }
@@ -3476,6 +3477,118 @@ button {
 
   .mobile-nav {
     grid-auto-flow: row;
+  }
+}
+
+/* téléphone : des boutons nommés sous le tableau de bord, et une barre d'outils qui tient sans défiler */
+@media (max-width: 760px), (max-height: 520px) {
+  .mobile-nav {
+    left: 8px;
+    right: 8px;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 6px;
+  }
+
+  .mobile-nav button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: auto;
+    height: 38px;
+    padding: 0 6px;
+    border-radius: 19px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .mobile-nav button.on {
+    color: #fff;
+  }
+
+  .toolbar {
+    overflow: visible;
+  }
+
+  .modes {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 2px;
+    width: 100%;
+  }
+
+  .mode {
+    min-width: 0;
+    padding: 6px 2px;
+  }
+
+  .mode .text b {
+    font-size: 10.5px;
+    letter-spacing: 0;
+  }
+
+  .mode.locked small {
+    display: none;
+  }
+
+  /* réglages : une liste lisible, chaque bouton dit ce qu'il fait */
+  .ui.m-prefs .prefs {
+    flex-direction: column;
+    right: 8px;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 18px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+
+  .prefs button,
+  .prefs button.off {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: 6px 14px;
+    text-align: left;
+    border-radius: 12px;
+    font-size: 16px;
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .prefs button::after {
+    content: attr(title);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* les calques s'ouvrent en volet au-dessus de la barre */
+  .toolbar .layers {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 8px);
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 18px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+
+  .ui.m-layers .toolbar .layers {
+    display: grid;
+  }
+
+  .toolbar .layers button {
+    padding: 13px 8px;
+    font-size: 14px;
   }
 }
 

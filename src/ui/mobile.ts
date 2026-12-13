@@ -5,16 +5,17 @@ export interface MobileNav {
   close(): void;
 }
 
-type Sheet = 'lines' | 'journal' | 'prefs';
+type Sheet = 'lines' | 'journal' | 'layers' | 'prefs';
 const SHEETS: [Sheet, string, string][] = [
-  ['lines', '🚏', 'Mes lignes'],
-  ['journal', '📜', 'Quêtes et avancée'],
-  ['prefs', '⚙️', 'Réglages'],
+  ['lines', '🚏 Lignes', 'Mes lignes'],
+  ['journal', '📜 Journal', 'Quêtes et avancée'],
+  ['layers', '🗺 Calques', 'Calques de la carte : habitants, destinations, couverture'],
+  ['prefs', '⚙️ Réglages', 'Réglages'],
 ];
 
 /**
  * Sur téléphone, la colonne de gauche et les réglages ne tiennent pas à l'écran :
- * trois boutons les ouvrent en volets. Sur grand écran, ces boutons sont masqués par la feuille de style.
+ * des boutons nommés les ouvrent en volets, ainsi que les calques de la carte. Sur grand écran, ces boutons sont masqués par la feuille de style.
  * Mesure aussi les barres du haut et du bas, pour que les volets se rangent entre les deux.
  */
 export function createMobileNav(ui: HTMLElement, opts: { onOpen(): void }): MobileNav {
